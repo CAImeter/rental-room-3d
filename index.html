@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>窗边小屋 · 20.14 m²</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>窗边小屋 · 光阴 4.0</title>
 <style>
 *{box-sizing:border-box}body{--ink:#223d39;--accent:#176553;--line:#d7dcd2;--mist:#edf2eb;--muted:#5b7069;--amber:#945122;margin:0;font:16px/1.45 system-ui,"Microsoft YaHei",sans-serif;background:#f5f4ed;color:var(--ink);font-variant-numeric:tabular-nums}main{max-width:1380px;padding:0 clamp(14px,4vw,55px);margin:auto}
 button,select,a,input{font:inherit;color:inherit;touch-action:manipulation}button,a,select{cursor:pointer;background:none;border:none;text-decoration:none;padding:0}button,select,.link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:14px;border-radius:10px;padding:7px 12px;line-height:1.4;transition:background .16s}button:disabled{opacity:.36;cursor:default}button:not(:disabled):hover,.link:hover{background:#e8ede4}button.on,button.on:hover,.primary,.primary:hover:not(:disabled){background:var(--accent);color:#fff}.light{background:#ffffffed;border:1px solid var(--line)}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #db924e}svg.icon{width:19px;height:19px;flex-shrink:0}.row,.spread,header,nav,footer,.slim{display:flex;align-items:center;gap:8px}.spread,header,footer{justify-content:space-between}
@@ -128,6 +128,63 @@ body:not(.live) #rainfall,body.walking #rainfall{display:none}
 #sheet #thumbs .on{border-color:#ffdaa9;opacity:1}
 #thumbs img{object-fit:cover;display:block;width:100%;height:100%}
 @media(max-width:445px){#sheet .dock button{padding:9px 10px}.dock{gap:6px}#sheet .deskFooter button{font-size:13px;padding:6px 9px}#sheet #album .cta,#sheet #defaultPics{font-size:12px;padding:6px 9px}#sheet:has(#album:not([hidden])){padding:13px}#sheet .photo,#sheet #print{height:min(45dvh,500px)}}
+
+/* Light mixer floats beside the room. */
+#sheet:has(#illumination:not([hidden])){width:min(314px,94vw);margin:0;position:fixed;inset:86px max(18px,var(--edge)) auto auto;max-height:calc(100dvh - 112px);padding:17px 18px 16px;border-radius:22px;background:linear-gradient(143deg,#20334aed,#101d30ef);box-shadow:0 16px 46px #08101f45,0 1px 1px #fff1 inset;backdrop-filter:blur(24px)}
+#sheet:has(#illumination:not([hidden]))::backdrop{background:transparent}
+#sheet:has(#illumination:not([hidden])) .head{margin-bottom:6px}
+#hud #lampMenu[aria-expanded=true]{background:#ffe1ac;color:#433627}
+.lum{padding:12px 0;border-top:1px solid #e8f2ff20}
+.lum .spread{margin-bottom:5px}
+.lum strong{font-size:14px;display:flex;gap:7px;align-items:center;font-weight:550}
+.lum strong svg{color:#aec1d7}
+.lum.lit strong svg{color:var(--tint);filter:drop-shadow(0 0 6px var(--tint))}
+.lum em{font-size:11px;color:#bdcddf;font-style:normal}
+#sheet .lum button{border-radius:22px;min-height:34px;gap:6px;padding:5px 10px;font-size:12px}
+#sheet .lum button svg{width:15px;height:15px}
+#sheet .lit button{background:var(--tint);color:#182335}
+.lum label{font-size:12px;display:grid;grid-template-columns:30px 1fr 52px;gap:7px;height:33px;align-items:center;color:#e2eaf4}
+.lum output{text-align:right}
+.lum input,#sunSeek{appearance:none;display:block;min-width:0;width:100%;height:32px;margin:0;cursor:pointer;touch-action:pan-y;background:linear-gradient(90deg,#74859a,var(--tint)) center/100% 4px no-repeat}
+.lum input.kelvin{background-image:linear-gradient(90deg,#ffa450,#ffdcac,#fff9ea,#b8daff)}
+.lum input::-webkit-slider-thumb,#sunSeek::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border:2px solid #fff;background:#fff8eb;box-shadow:0 2px 7px #0c142e88;border-radius:50%}
+.lum input::-moz-range-thumb,#sunSeek::-moz-range-thumb{width:13px;height:13px;border-radius:50%;border:2px solid white;background:#fff8eb}
+.lightFoot{padding:12px 0;border-top:1px solid #e8f2ff20}
+#sheet .lightFoot button{font-size:12px;padding:7px 5px;flex:1}
+#sheet #lampHint{font-size:11px;line-height:1.45}
+#sheet #dayPlay,#sheet #toSun{color:#ffdcaa;background:#e6b97620}
+#dayBar{position:fixed;inset:0;z-index:7;pointer-events:none;user-select:none}
+#dayCaption,.reel{position:absolute;display:flex;align-items:center;left:50%;transform:translateX(-50%);white-space:nowrap}
+#dayCaption{top:var(--top);padding:8px 14px;border-radius:32px;color:var(--ui);background:var(--panel);border:1px solid var(--rim);backdrop-filter:blur(14px);font-size:12px;letter-spacing:.14em;gap:11px}
+#dayCaption b{font-weight:500;padding-left:12px;border-left:1px solid currentColor}
+.reel{pointer-events:auto;gap:12px;color:#fff8ec;bottom:var(--bottom);width:min(460px,94vw);padding:5px 8px;border-radius:50px;background:#122036d9;backdrop-filter:blur(18px);border:1px solid #ffffff36;box-shadow:0 10px 24px #01091720}
+.reel output{font-size:16px;letter-spacing:.03em}
+#hud .reel button{padding:0;min-height:40px;width:40px;flex:none}
+#sunSeek{background-image:linear-gradient(90deg,#4c6996,#ad99bc 22%,#ffc58a 30%,#ffefbb 50%,#fdc583 69%,#d09899 78%,#4c6996);height:40px}
+body.timelapse #hud .top,body.timelapse #bottom,body.timelapse #pins,body.timelapse #movePad{display:none!important}
+@media(max-width:760px) and (orientation:portrait){
+ #sheet:has(#illumination:not([hidden])){inset:auto auto max(8px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);width:min(400px,96vw);max-height:62dvh;padding:12px 14px}
+ #lampRows{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .lum .spread{gap:2px}.lum label{grid-template-columns:1fr auto;gap:1px;height:48px;margin-top:5px}
+ .lum input{grid-row:2;grid-column:1/-1}.lum em{display:none}
+ .lum{padding:9px 0 3px}
+ #sheet .lum button{padding:4px 8px;min-height:32px}
+ #sheet .lum button svg{display:none}.lum strong{font-size:13px}
+ .lightFoot{padding:8px 0}
+}
+@media(max-height:580px) and (orientation:landscape){
+ #sheet:has(#illumination:not([hidden])){inset:8px 10px auto auto;max-height:calc(100dvh - 16px);padding:10px 16px}
+ .lum{padding:5px 0}.lum label{height:26px}.lightFoot{padding:5px 0}
+ #sheet #lampHint{display:none}
+}
+@media(max-width:365px){#brand>svg{display:none}#hud .buttons{gap:4px}#hud .top{gap:2px}#brand strong{letter-spacing:.06em}.reel{gap:6px}}
+@media(min-width:761px) and (max-width:1024px){#sheet:has(#illumination:not([hidden])){right:12px;width:284px;padding:12px 14px}}
+body:has(#illumination:not([hidden])):has(#sheet[open]) #pins{visibility:hidden}
+@media(max-width:760px) and (orientation:portrait){
+ body.live:not(.walking):has(#sheet[open] #illumination:not([hidden])) #model{transform:translateY(-9dvh)}
+ body.walking:has(#sheet[open] #illumination:not([hidden])) #movePad{visibility:hidden}
+}
+#hud #holdTime:focus:not(:focus-visible),#sheet button:focus:not(:focus-visible){outline:none}
 </style></head><body>
 <canvas id="sky"></canvas>
 <canvas id="rainfall"></canvas>
@@ -136,8 +193,18 @@ body:not(.live) #rainfall,body.walking #rainfall{display:none}
  <div id="brand"><svg viewBox="0 0 44 44" width="43" height="43" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 22 18 8l16 14m-26-1v15h21V21M15 36V24h7v12M29 6v7m-3.5-3.5h7M37 13v4m-2-2h4"/><path fill="#efb86f" stroke="none" d="M16 25h5v10h-5z"/></svg><div><strong>窗边小屋</strong><span id="calendar"></span></div></div>
  <div class="buttons">
  <button id="weather" class="glass" title="切换天气"></button>
+ <button id="lampMenu" class="glass" aria-label="灯光调节" aria-expanded="false" title="灯光调节" data-icon="bulb"></button>
  <button id="sound" class="glass" aria-label="音乐" title="音乐" data-icon="note"></button>
  <button id="settings" class="glass" aria-label="小屋菜单" title="小屋菜单" data-icon="sliders"></button>
+ </div>
+</div>
+<div id="dayBar" hidden>
+ <div id="dayCaption"><span>光阴</span><b id="dayPhase"></b></div>
+ <div class="reel">
+  <button id="holdTime" aria-label="暂停时间" data-icon="pause"></button>
+  <output id="dayReadout">00:00</output>
+  <input type="range" id="sunSeek" min="0" max="1439" step="1" value="0" aria-label="预览时刻">
+  <button id="stopTime" aria-label="退出昼夜预览" data-icon="endDay"></button>
  </div>
 </div>
 <div id="pins"></div>
@@ -148,6 +215,11 @@ body:not(.live) #rainfall,body.walking #rainfall{display:none}
 </div>
 </section>
 <dialog id="sheet"><div class="spread head"><h2></h2><button data-icon="close" aria-label="关闭面板" class="dismiss"></button></div>
+<div id="illumination" hidden>
+ <div id="lampRows"></div>
+ <div class="spread lightFoot"><button id="solarMode" data-icon="sync">随昼夜开关</button><button id="dayPlay" data-icon="horizon">一分钟昼夜</button></div>
+ <small id="lampHint">调节滑块会点亮该灯，设置保存在本机。</small>
+</div>
 <div id="desktop">
  <div id="wallpaper">
   <div class="osbar"><span>窗边小屋</span><button id="sleep" data-icon="power" aria-label="让电脑休眠">休眠</button></div>
@@ -180,9 +252,9 @@ body:not(.live) #rainfall,body.walking #rainfall{display:none}
  <div class="line"><b>光线</b><div id="hours"><button>同步</button><button>白天</button><button>黄昏</button><button>夜晚</button></div></div>
  <div class="line"><b>天气</b><div id="weathers"><button data-icon="sun">晴</button><button data-icon="rain">雨</button><button data-icon="snow">雪</button></div></div>
  <div class="line"><b>互动光点</b><button id="lights"></button></div>
- <div class="tray"><button id="toDesk" data-icon="desk">去桌前</button><button id="toAC" data-icon="wind">空调遥控</button><button id="toPC" data-icon="desk">打开电脑</button><button id="toSensor" data-icon="gauge">温湿度计</button><button id="pics" data-icon="photo">墙上相册</button><button id="songs" data-icon="note">房间音乐</button><button id="design" data-icon="move">调整布局</button><button id="toWindow" data-icon="pane">去窗边</button></div>
+ <div class="tray"><button id="toLamps" data-icon="bulb">灯光调节</button><button id="toSun" data-icon="horizon">一分钟昼夜</button><button id="toDesk" data-icon="desk">去桌前</button><button id="toAC" data-icon="wind">空调遥控</button><button id="toPC" data-icon="desk">打开电脑</button><button id="toSensor" data-icon="gauge">温湿度计</button><button id="pics" data-icon="photo">墙上相册</button><button id="songs" data-icon="note">房间音乐</button><button id="design" data-icon="move">调整布局</button><button id="toWindow" data-icon="pane">去窗边</button></div>
  <p>拖动环顾，双指或滚轮缩放。漫游时用方向键或 WASD 移动。点物件即可互动，旋转到另一侧能看到空调。</p>
- <small>同步按设备当地时间估算晨昏。天气手动切换。</small>
+ <small>按设备时间估算晨昏。点击台灯或顶灯可直接开关。</small>
 <div id="collect" hidden>
  <div class="line"><b>另存小屋</b></div>
  <label id="packImg"><input type="checkbox" id="withImg"> 包含相册照片</label>
@@ -269,6 +341,14 @@ Object.assign(paths,{
  power:'M12 2v10M7 5a9 9 0 1 0 10 0',
  memo:'M20 13v-9H4v16h9l7-7ZM13 20v-7h7M8 8h8M8 12h2',
  gauge:'M8 4a2 2 0 0 1 4 0v9a5 5 0 1 1-4 0V4ZM10 9v8M16 5h4M16 9h3M16 13h4'
+})
+
+Object.assign(paths,{
+ bulb:'M9 17h6m-5 4h4M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9',
+ lamp:'M3 21h12M7 21l-4-9 7-7 4 3m-3 4 7-7 3 9-10-2Zm4 4 3 3m-5-3v3m6-3h2',
+ overhead:'M3 4h18v4H3zM12 11v8M7 11l-3 5m13-5 3 5',
+ horizon:'M2 17h20M6 20h12M7 14a5 5 0 0 1 10 0M12 3v3M4 6l2 2m14-2-2 2M2 13h2m16 0h2',
+ endDay:'M6 6l12 12M6 18 18 6'
 })
 const icon=k=>'<svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 all('[data-icon]').forEach(b=>b.innerHTML=icon(b.dataset.icon)+b.innerHTML)
@@ -407,7 +487,7 @@ function software(){
  function get(i){let a=j.accessors[i],v=j.bufferViews[a.bufferView],T=({5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array})[a.componentType];return new T(data.buffer,offset+(v.byteOffset||0)+(a.byteOffset||0),a.count*(a.type==='VEC3'?3:1))}
  const chunks=[];
  for(let node of j.nodes)for(let t of j.meshes[node.mesh].primitives){
-  let pos=get(t.attributes.POSITION),norm=get(t.attributes.NORMAL),index=get(t.indices),c=j.materials[t.material].pbrMetallicRoughness.baseColorFactor||[1,1,1,1];chunks.push({screen:node.name==='work'&&j.materials[t.material].name==='283d51',name:node.name,pos,norm,index,c,projected:new Float32Array(pos.length)})
+  let pos=get(t.attributes.POSITION),norm=get(t.attributes.NORMAL),index=get(t.indices),c=j.materials[t.material].pbrMetallicRoughness.baseColorFactor||[1,1,1,1];chunks.push({led:node.name==='work'&&j.materials[t.material].name==='fff9c1',screen:node.name==='work'&&j.materials[t.material].name==='283d51',name:node.name,pos,norm,index,c,projected:new Float32Array(pos.length)})
  }
  let desktopPixels,screenRev=-1,addStatic,tag,skyPixels,framePixels,sv=-1,pv=-1;
  // Rasterize the same procedural triangles when WebGL is disabled.
@@ -447,9 +527,54 @@ function software(){
    let d=Math.floor(wx*19),drop=((wz+tick*(climate===1?2.3:.43)+d*13.457)%1);
    if(climate===2?(Math.abs(Math.sin(wx*60+tick))<.17&&drop<.018):(Math.abs(Math.sin((wx+wz*.16)*38))<.056&&drop<.16))return 0xfffaeee7
   }
-  return skyPixels[clamp(v*1024|0,0,1023)*2048+clamp(u*2048|0,0,2047)]
+  return skyPixels[clamp(v*vista.height|0,0,vista.height-1)*vista.width+clamp(u*vista.width|0,0,vista.width-1)]
  }
  let view;
+ // A 2 cm contact map is rebuilt only after a furniture move.
+ let contactTag='',occlusion=new Float32Array(190*265);
+ function updateContact(){
+  let key=JSON.stringify(active());
+  if(key===contactTag)return;contactTag=key;occlusion.fill(1);
+  for(let k of keys){
+   let p=box(k),left=p.x/2,right=left+p.w/2,top=(530-p.y-p.h)/2,end=top+p.h/2;
+   for(let j=Math.max(0,Math.floor(top)-9);j<Math.min(265,end+10);j++)
+    for(let i=Math.max(0,Math.floor(left)-9);i<Math.min(190,right+10);i++){
+     let d=Math.hypot(Math.max(0,left-i,i-right),Math.max(0,top-j,j-end)),a=j*190+i;
+     occlusion[a]=Math.min(occlusion[a],.74+.26*ease(d/10))
+    }
+  }
+ }
+ function shadeTop(ix,iy,z,color){
+  const {q,a,b,sn,cs,px,py,xc,yc,sc}=view;
+  const depth=q?-1/z:1,U=(ix-xc)*depth/sc,V=(yc-iy)*depth/sc;
+  const ray=(q?depth:z)*cs-sn*V;
+  const x=px+b*U+a*ray,y=py-a*U+b*ray,h=(q?1.53:1.19)+cs*V+(q?depth:z)*sn;
+  let m=1;
+  if(h<.023&&x>=0&&x<3.8&&y>=0&&y<5.30)m=occlusion[(y*50|0)*190+(x*50|0)];
+  if(h<catPos[2]&&catPos[2]-h<.45){
+   const r=((x-catPos[0])**2+(y-catPos[1])**2)*28;
+   if(r<1)m*=.77+.23*r
+  }
+  if(h>.36&&h<.46){
+   const r=((x-cyPos[0])**2+(y-cyPos[1])**2)*55;
+   if(r<1)m*=.74+.26*r
+  }
+  let beam=0;
+  if(solar[2]&&y>.07){
+   let u=x-solar[0]*y,v=h+solar[1]*y;
+   let d=Math.min(u-.49,2.96-u,v-.04,2.06-v,Math.abs(v-.74)-.018,Math.abs(((u-.01)/.75)-Math.round((u-.01)/.75))*.75-.018);
+   beam=solar[2]*ease((d+.012)/(.031+y*.012))
+  }
+  let r=(color&255)*m*(1+beam*.69),g=((color>>8)&255)*m*(1+beam*.44),b0=((color>>16)&255)*m*(1+beam*.19);
+  if(h>.38&&h<2.16){
+   const l2=(x-view.lx)**2+(y-view.ly)**2+(h-1.14)**2;
+   const hot=Math.max(0,44/(.19+3*l2)-12)*(1-sunLevel*.42);
+   const blue=awake?Math.max(0,10/(.112+(x-view.disp[0])**2+(y-view.disp[1])**2+(h-.965)**2)-10):0;
+   r+=hot*view.taskRGB[0]+blue*.16;g+=hot*view.taskRGB[1]+blue*.42;b0+=hot*view.taskRGB[2]+blue*.86
+  }
+  return 0xff000000|Math.min(255,r)|Math.min(255,g)<<8|Math.min(255,b0)<<16
+ }
+
  let zbuf,pixels,frameData,w=0,h=0,last=0,requested=false;
  const lut=Uint8Array.from({length:3001},(_,i)=>Math.min(255,Math.round(255*((i/2000+.001)**.45454))));
  function tri(x1,y1,z1,x2,y2,z2,x3,y3,z3,v){
@@ -464,7 +589,7 @@ function software(){
   for(let y=top;y<=bot;y++){
    let u=(lo-x1)*du+(y-y1)*ru,t=(lo-x1)*dv+(y-y1)*rv,j=y*w+lo;
    for(let x=lo;x<=hi;x++,u+=du,t+=dv,j++)if(u>=-.00001&&t>=-.00001&&u+t<=1.00001){
-    let z=z1+u*za+t*zb;if(z<zbuf[j]){zbuf[j]=z;pixels[j]=v<0?texturePixel(x,y,v):v}
+    let z=z1+u*za+t*zb;if(z<zbuf[j]){zbuf[j]=z;pixels[j]=v< -3?shadeTop(x,y,z,-v):v<0?texturePixel(x,y,v):v}
    }
   }
  }
@@ -491,14 +616,18 @@ function software(){
    }
    for(let a=2;a<poly.length;a++)tri(...poly[0],...poly[a-1],...poly[a],v)
   }
-  view={xc,yc,sc,a,b,sn,cs,q,px,py,desk:transform('desk')};
+  updateContact();
+  const [ceilingRGB,taskRGB]=lighting(),disp=anchor('desk',.35,2.12,.965);
+  const ambient=climate===1?[.51,.58,.69]:climate===2?[.74,.85,1.04]:[.86,.89,.94];
+  const baseRGB=ambient.map((c,i)=>mix([.092,.127,.219][i],c,sunLevel)+[.27,.055,-.04][i]*sunset*(climate?.1:1));
+  view={xc,yc,sc,a,b,sn,cs,q,px,py,desk:transform('desk'),lx,ly,disp,taskRGB};
   desktopTexture();
   if(screenRev!==screenVersion){screenRev=screenVersion;desktopPixels=new Uint32Array(desktopMap.getContext('2d').getImageData(0,0,768,480).data.buffer)}
-  if(sv!==skyVersion){sv=skyVersion;skyPixels=new Uint32Array(vista.getContext('2d').getImageData(0,0,2048,1024).data.buffer)}
+  if(sv!==skyVersion){sv=skyVersion;skyPixels=new Uint32Array(vista.getContext('2d').getImageData(0,0,vista.width,vista.height).data.buffer)}
   if(pv!==photoVersion){pv=photoVersion;framePixels=new Uint32Array(picture.getContext('2d').getImageData(0,0,768,480).data.buffer)}
   if(tag!==detailTag()){tag=detailTag();addStatic=appendSoftware(sceneDetails(),false)}
   skip.photo=skip.framing=skip.deskWall;skip.bulbs=skip.window;skip.acUnit=skip.airWall;
-  for(let {name,pos,norm,index,c,projected:t,vertices,from,screen} of chunks.concat(addStatic,appendSoftware(inhabitants(tick),true))){
+  for(let {name,pos,norm,index,c,projected:t,vertices,from,screen,led} of chunks.concat(addStatic,appendSoftware(inhabitants(tick),true))){
    if(skip[name])continue;
    const [co,si,x0,y0]=transform(name);
    for(let i=0;i<pos.length;i+=3){
@@ -516,15 +645,22 @@ function software(){
     if(name==='curtain')d*=.84+.37*Math.max(0,-.89*nx+.32*ny);
     if(name==='floor')d*=.78+.15*Math.min(1,y*.35);
     else if(z<.25)d*=.83+z*.68;
-    let red=d,green=d,blue=d;
-    if(night){
-     let hot=['deskWall','airWall','doorwall','roof','window','storage','stand'].includes(name)?0:.41/(.23+(x-lx)**2+(y-ly)**2+(z-1.14)**2);
-     red=d*(.38+hot);green=d*(.33+.56*hot);blue=d*(.34+.21*hot)
+    let hot=0,screenCast=0;
+    if(z>.73&&z<1.65&&(name==='work'||name==='detail'||name==='friends')){
+     let l2=(x-lx)**2+(y-ly)**2+(z-1.14)**2;
+     hot=(.29+.31*Math.max(nz,0))/(.15+2.6*l2);
+     if(awake)screenCast=.075/(.09+(x-disp[0])**2+(y-disp[1])**2+(z-.965)**2)
     }
+    if(led)hot+=1.55;
+    let lampScale=(name==='roof'&&c[0]>.95&&z>=2.679)?1.7:(.53+.19*Math.max(0,nz))*d;
+    let red=baseRGB[0]*d+ceilingRGB[0]*lampScale+taskRGB[0]*hot+.19*screenCast;
+    let green=baseRGB[1]*d+ceilingRGB[1]*lampScale+taskRGB[1]*hot+.4*screenCast;
+    let blue=baseRGB[2]*d+ceilingRGB[2]*lampScale+taskRGB[2]*hot+.83*screenCast;
+
     if(name==='glass'){red=night?.06:1.4;green=night?.12:1.25;blue=night?.2:1}
-    if(vertices){let q=(n+from)*9+6;c[0]=vertices[q];c[1]=vertices[q+1];c[2]=vertices[q+2];if(name==='friends'||name==='bulbs'){red+=.42;green+=.34;blue+=.25}}
+    if(vertices){let q=(n+from)*9+6;c[0]=vertices[q];c[1]=vertices[q+1];c[2]=vertices[q+2];if(name==='friends'||name==='bulbs'){let l=(name==='friends'?.42:1.45)*(1-.84*sunLevel);red+=l;green+=l*.74;blue+=l*.49}}
     let rgba=lut[Math.min(3000,2000*c[0]*red|0)]|lut[Math.min(3000,2000*c[1]*green|0)]<<8|lut[Math.min(3000,2000*c[2]*blue|0)]<<16|0xff000000;
-    if(name==='glass')rgba=-1;else if(name==='photo'&&nx>.99)rgba=-2;else if(screen)rgba=-3;else rgba>>>=0;
+    if(name==='glass')rgba=-1;else if(name==='photo'&&nx>.99)rgba=-2;else if(screen)rgba=-3;else if((nz>.45&&z<1.03&&name!=='friends'||name==='deskWall'||name==='airWall'||name==='desk'))rgba=-(rgba>>>0);else rgba>>>=0;
     if(q&&Math.min(z1,z2,z3)<.025){cut(i,j,k,rgba,t);continue}
     let m1=q?sc/z1:sc,m2=q?sc/z2:sc,m3=q?sc/z3:sc;
     tri(xc+m1*t[i],yc-m1*t[i+1],q?-1/z1:z1,xc+m2*t[j],yc-m2*t[j+1],q?-1/z2:z2,xc+m3*t[k],yc-m3*t[k+1],q?-1/z3:z3,rgba);
@@ -539,22 +675,30 @@ const flat=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height
 const mix=(x,y,k)=>x+(y-x)*k, sat=x=>clamp(x,0,1),ease=x=>sat(x)**2*(3-2*sat(x));
 let climate=0,period=0,sunLevel=0,sunset=0,tick=0,lastSky='',skyVersion=0,photoVersion=0,here=0,pinOn=true,lookAt=-10,leap=-20,firstLeap=11,back=false,catPos,cyPos;
 const lightNames=['同步','白天','黄昏','夜晚'],skyNames=['晴','雨','雪'];
-function syncSky(force=false){
- const d=new Date(),s=d.getHours()+d.getMinutes()/60;
- const t=[s,12,18.3,23][period],light=Math.min(ease((t-5)/2.5),ease((19.5-t)/2.5));
- sunLevel=light;sunset=4*light*(1-light);night=light<.47;
- $('#calendar').textContent=(d.getMonth()+1)+' 月 '+d.getDate()+' 日 · 星期'+'日一二三四五六'[d.getDay()];
- $('#clock').innerHTML=icon(period===3?'moon':period?'sun':'sync')+[d.getHours(),d.getMinutes()].map(k=>('0'+k).slice(-2)).join(':')+'<small>'+lightNames[period]+'</small>';
- $('#weather').innerHTML=icon([night?'moon':'sun','rain','snow'][climate])+'<span>'+skyNames[climate]+(climate?'天':night?'夜':'天')+'</span>';
- $('#weather').setAttribute('aria-label','切换天气，当前'+skyNames[climate]);
+function syncSky(force=false,stream=false){
+ const d=new Date(),s=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;
+ const t=reel?reel.at/2500:[s,12,18.3,23][period],light=Math.min(ease((t-5)/2.5),ease((19.5-t)/2.5));
+ updateSun(t,light);
+ if(reel)reelClock(t);
+ if(!stream){
+  $('#calendar').textContent=(d.getMonth()+1)+' 月 '+d.getDate()+' 日 · 星期'+'日一二三四五六'[d.getDay()];
+  $('#clock').innerHTML=icon(period===3?'moon':period?'sun':'sync')+[d.getHours(),d.getMinutes()].map(k=>('0'+k).slice(-2)).join(':')+'<small>'+lightNames[period]+'</small>';
+  $('#weather').innerHTML=icon([night?'moon':'sun','rain','snow'][climate])+'<span>'+skyNames[climate]+(climate?'天':night?'夜':'天')+'</span>';
+  $('#weather').setAttribute('aria-label','切换天气，当前'+skyNames[climate]);
+  all('.lightBtn').forEach(b=>b.innerHTML=icon(night?'sun':'moon')+(night?'白天光线':'夜间灯光'))
+ }
  document.body.classList.toggle('lighttime',light>.54);
- fig.classList.toggle('night',night&&mode!==2);all('.lightBtn').forEach(b=>b.innerHTML=icon(night?'sun':'moon')+(night?'白天光线':'夜间灯光'));
- let id=[innerWidth,innerHeight,light===0||light===1?light:t,climate].join();
- if(force||lastSky!==id){
-  lastSky=id;let sky=$('#sky'),r=Math.min(1.7,devicePixelRatio);
-  sky.width=innerWidth*r;sky.height=innerHeight*r;
-  landscape(sky,light,climate,0,t);landscape(vista,light,climate,1,t);skyVersion++;
-  if(ok)draw()
+ fig.classList.toggle('night',night&&mode!==2);
+ let id=[innerWidth,innerHeight,Math.floor(t*60),climate,!!reel,mode===3].join();
+ if(force||(lastSky!==id&&(!stream||performance.now()-lastBackdrop>115))){
+  if(reel&&lastSky.split(',').slice(0,2).join()!==[innerWidth,innerHeight].join())skyCache.clear();
+  lastSky=id;lastBackdrop=performance.now();
+  let sky=$('#sky'),r=Math.min(reel?1:1.7,devicePixelRatio,Math.sqrt((reel?980000:2800000)/(innerWidth*innerHeight)));
+  let w=Math.max(1,Math.round(innerWidth*r)),h=Math.max(1,Math.round(innerHeight*r)),vw=reel?1024:2048;
+  if(sky.width!==w||sky.height!==h){sky.width=w;sky.height=h}
+  if(vista.width!==vw){vista.width=vw;vista.height=vw/2}
+  renderSky(sky,light,0,t);renderSky(vista,light,1,t);skyVersion++;
+  if(ok&&!stream)draw()
  }
 }
 function landscape(canvas,L,weather,type,time){
@@ -570,6 +714,7 @@ function landscape(canvas,L,weather,type,time){
  const grad=(y,b,colors)=>{let f=g.createLinearGradient(0,y,0,b);colors.forEach((c,i)=>f.addColorStop(i/(colors.length-1),c));g.fillStyle=f;g.fillRect(0,y,W,b-y)};
  g.globalAlpha=1;const horizon=(outside?.61:wallpaper?.72:.66)*H;
  grad(0,H,[tone('09142a','8bbddd','374b79'),tone('192e50','b7dcf0','9d8198'),tone('405675','fff1d4','ffba80'),tone('172440','688ead','955968')]);
+ if(outside||wallpaper)seed=77001+type;
  if(L<.95){
  for(let i=0;i<(outside?1300:620);i++){
    let x=r()*W,y=r()*horizon,u=.22+r()**6*1.45;g.globalAlpha=(.28+.69*r())*(1-L)*(weather?.16:1)*sat(1.55-y/horizon*1.8);
@@ -577,10 +722,11 @@ function landscape(canvas,L,weather,type,time){
  }}
  g.globalAlpha=weather?.15:1;
  let mx=W*(outside?.565:wallpaper?(W<H?.79:.81):.7),my=H*(outside?.431:wallpaper?(W<H?.19:.205):.286),R=S*(wallpaper?.029:outside?.030:.041);
- if(!wallpaper){my+=Math.sin(time*PI/12)*H*.009}
+ if(!outside&&!wallpaper){my+=Math.sin(time*PI/12)*H*.009;
  glow(mx,my,R*5,'#ffe8b676');glow(mx,my,R*2.2,'#fff1d262');disk(mx,my,R,L>.3?'#fff7cb':'#fff5db');
  if(L<.3){g.globalAlpha=weather?.04:.12;for(let i=0;i<32;i++){let a=r()*PI*2,u=r()*.79*R;disk(mx+Math.cos(a)*u,my+Math.sin(a)*u,R*(.03+r()*.14),'#a09280')}}
- g.globalAlpha=1;
+ }
+ if(outside||wallpaper)seed=912319+type;g.globalAlpha=1;
  for(let j=0;j<20;j++){
   let x=r()*W,y=(.09+r()*.44)*H,b=(r()+.2)*S*.12;
   g.globalAlpha=(weather?.076:.03)*(L+.28);
@@ -612,7 +758,7 @@ function landscape(canvas,L,weather,type,time){
    for(let a=x+size*.65;a<x+ww-size*.6;a+=size*1.48)for(let b=y+size;b<base-size*.6;b+=size*1.72){
     let v=r();g.globalAlpha=v<.36?.46+r()*.54:.22;
     g.fillStyle=v<.36?tone(v<.27?'ffce85':'b9e1ff','d8e5e9','ffd29a'):'#101b30';
-    g.fillRect(a,b,size*.68,size*.79);if(v<.07&&L<.76)glow(a,b,size*2,'#ffb35c85')
+    g.fillRect(a,b,size*.68,size*.79);if(v<.07&&L<.76){g.globalAlpha*=1-L/.76;glow(a,b,size*2,'#ffb35c85')}
    }
    g.globalAlpha=1;x+=ww+size*r()
   }
@@ -620,8 +766,8 @@ function landscape(canvas,L,weather,type,time){
  if(!outside){
   grad(horizon,H,[tone('263e5d','8db2c0','bb8790'),tone('112039','6291aa','624e72'),tone('091427','3a617d','302d54')]);
   for(let k=0;k<1800;k++){
-   let u=r(),x=k%4?r()*W:mx+(r()-.5)*(.025+u*.15)*W;
-   g.globalAlpha=(1-u)*r()*(k%4?.14:.38);
+   let u=r(),x=k%4?r()*W:(wallpaper?W*.5:mx)+(r()-.5)*(.025+u*.15)*W;
+   g.globalAlpha=(1-u)*r()*(k%4?.14:wallpaper?.04:.38);
    g.fillStyle=k%4?'#ccdeff':'#ffe6ae';g.fillRect(x,horizon+u*(H-horizon),(.003+r()*.036)*S,.3+r()*1.4);
   }
   g.globalAlpha=1;
@@ -896,7 +1042,7 @@ function prepare(){
  uniform float day,amber,seconds;
  uniform int weatherMode;
  uniform sampler2D landscapeMap,artMap,monitor;in vec3 rawPos;
- uniform vec3 pet;
+ uniform vec3 pet,reader,overhead,taskLight,sunRay;uniform vec4 displayGlow;
  uniform vec3 eye;
  uniform bool inside;
  in vec3 paintColor;
@@ -941,27 +1087,44 @@ function prepare(){
   vec2 uv=vec2(.5+(P.y-.965)/.925,.5-(P.z-1.687)/.578);
   frag=vec4(texture(artMap,uv).rgb*(.86+.14*day),1.);return;
  }
- vec3 lampV=lamp-P;
- vec3 ceiling=vec3(1.93,2.45,2.64)-P;
- float lit=max(0.,dot(normalize(ceiling),n));
- float direct=max(0.,dot(normalize(lampV),n));
+ // Diffuse skylight and independent fixtures. Keep daylight out of the light switches.
+ vec3 deskRay=lamp-P,topRay=vec3(1.90,1.955,2.68)-P;
  vec3 windowV=vec3(1.73,-.3,1.56)-P;
+ float lit=max(0.,dot(normalize(topRay),n));
+ float direct=max(0.,dot(normalize(deskRay),n));
  float sky=max(0.,dot(normalize(windowV),n));
  float dist=max(0.,min(min(P.x,3.8-P.x),min(P.y,5.3-P.y)));
  float soft=.71+.29*smoothstep(-.02,.24,P.z);
- vec3 evening=vec3(.098,.132,.245)+vec3(.84,.498,.206)*(.22+lit)/(1.+.245*dot(ceiling,ceiling));
- evening+=vec3(1.57,.75,.22)*(.155+direct)/(.34+dot(lampV,lampV)*2.86);
- vec3 fairy=vec3(0.,.16,2.19)-P;
- fairy.x=.19+floor((P.x-.097)/.19)*.19-P.x;
- fairy.z+=.10-.166*abs(sin(1.95*(P.x+fairy.x-.10)))-.065;
- evening+=vec3(.46,.192,.042)*(.33+max(dot(n,normalize(fairy)),0.))/(.04+dot(fairy,fairy)*6.4);
- vec3 book=vec3(2.55,1.,1.8)-P;
- evening+=vec3(.88,.56,.28)*(.26+max(dot(n,normalize(book)),0.))/(.32+dot(book,book)*2.5);
- evening+=vec3(.10,.19,.44)*sky/(1.+dot(windowV,windowV)*.7);
- vec3 noon=vec3(.59,.63,.69)+vec3(.31)*max(0.,n.z)+vec3(.23)*lit;
- noon+=vec3(.96,.79,.51)*sky/(1.+.32*dot(windowV,windowV));
- vec3 c=mix(evening,noon,day*(weatherMode==0?1.:.78));
- c+=vec3(.53,.17,.016)*amber*sky;
+ float dark=1.-day;
+ vec3 overcast=weatherMode==1?vec3(.55,.63,.73):weatherMode==2?vec3(.88,.98,1.14):vec3(1.);
+ vec3 twilight=weatherMode==0?vec3(.53,.116,-.052):vec3(.065,.02,.01);
+ vec3 c=dark*(vec3(.056,.084,.164)+vec3(.13,.19,.39)*sky/(1.+dot(windowV,windowV)*.59));
+ c+=day*overcast*(vec3(.415,.479,.57)+.205*max(0.,n.z)+.122*lit+vec3(.76,.73,.66)*sky/(1.+.24*dot(windowV,windowV)));
+ c+=amber*twilight*(.32+.66*sky);
+ c+=overhead*(.13+(.23+1.22*lit)/(1.+.24*dot(topRay,topRay)));
+ float pool=(.105+direct)*(.23+.77*smoothstep(-.19,.23,deskRay.z))/(.12+dot(deskRay,deskRay)*1.92);
+ c+=taskLight*(pool+.13/(.34+dot(deskRay,deskRay)));
+ vec3 laptop=displayGlow.xyz-P;
+ c+=vec3(.16,.35,.71)*displayGlow.w*(.23+max(.0,dot(n,normalize(laptop))))/(.32+dot(laptop,laptop)*13.);
+ if(P.y<1.8&&dark>.001){
+  vec3 fairy=vec3(0.,.16,2.19)-P;
+  fairy.x=.19+floor((P.x-.097)/.19)*.19-P.x;
+  fairy.z+=.10-.166*abs(sin(1.95*(P.x+fairy.x-.10)))-.065;
+  c+=dark*(1.-smoothstep(1.,1.8,P.y))*vec3(.46,.192,.042)*(.33+max(dot(n,normalize(fairy)),0.))/(.04+dot(fairy,fairy)*6.4);
+  vec3 book=vec3(2.63,.75,.89)-P;
+  c+=dark*vec3(.68,.37,.13)*(.26+max(dot(n,normalize(book)),0.))/(.28+dot(book,book)*4.5);
+ }
+ // Project through the three vertical mullions and one crossbar, in metres.
+ if(sunRay.z>0.&&P.y>.07&&P.z<2.08){
+  float x=P.x-sunRay.x*P.y,z=P.z+sunRay.y*P.y;
+  float edge=.018+.011*P.y;
+  float frame=min(min(x-.49,2.956-x),min(z-.045,2.055-z));
+  float bar=min(abs(fract((x-.01)/.75+.5)-.5)*.75,abs(z-.74));
+  float aperture=smoothstep(-edge,edge,frame)*smoothstep(.006,.027+edge,bar);
+  float incidence=max(0.,dot(n,normalize(vec3(-sunRay.x,-1.,sunRay.y))));
+  vec3 beam=mix(vec3(1.58,1.135,.62),vec3(2.34,.85,.195),clamp(1.12-sunRay.y+amber*.53,0.,1.));
+  c+=beam*(sunRay.z*aperture*incidence*(1.-.06*P.y));
+ }
  if(P.z<.023){
   float d=dist;float offsetShade=1.;
   for(int i=0;i<12;i++){
@@ -971,11 +1134,10 @@ function prepare(){
   }
   soft*=(.52+.48*smoothstep(0.,.19,d))*(.77+.23*offsetShade);
   soft*=.46+.54*smoothstep(.08,.49,length(P.xy-vec2(2.78,.58)));
-  float x=P.x+.39*P.y;
-  if(weatherMode==0)c+=day*vec3(.78,.62,.39)*smoothstep(.48,.72,x)*(1.-smoothstep(2.97,3.21,x))*(1.-smoothstep(.12,3.3,P.y))*(.4+.6*offsetShade)*(.58+.42*smoothstep(.014,.09,abs(fract(x)-.5)));
   if(kind==5)c*=.95+.065*sin(length((P.xy-vec2(1.97,2.98)))*685.);
  }
  if(kind!=5&&P.z<pet.z)soft*=1.-.38*(1.-smoothstep(.0,.184,length(P.xy-pet.xy)))*(1.-smoothstep(.17,.46,pet.z-P.z));
+ if(kind==5&&P.z>.36&&P.z<.463)soft*=.49+.51*smoothstep(.015,.124,length((P.xy-reader.xy)*vec2(1.,.81)));
  if(kind==3)c*=.75+.32*max(dot(n,normalize(vec3(-.82,.31,.6))),0.);
  if(kind==4)c*=.85+.28*max(n.z,0.);
  if(kind==5)c*=.85+.31*max(dot(n,normalize(vec3(.42,.46,.78))),0.);
@@ -984,8 +1146,9 @@ function prepare(){
   if(P.y<.01||P.y>5.29)soft*=.7+.3*smoothstep(.0,.42,min(P.x,3.8-P.x));
  }
  c*=alb*soft;
- if(kind==5&&P.z>2.&&alb.r>.96)c+=vec3(1.3,.88,.35);
- if(kind==2&&P.z>2.68&&color.r>.96&&color.g>.94)c+=vec3(.53,.44,.27);
+ if(kind==5&&P.y<.22&&P.z>2.&&alb.r>.96)c+=vec3(1.3,.88,.35)*(.12+dark);
+ if(kind==7)c+=taskLight*1.72;
+ if(kind==2&&P.z>2.68&&color.r>.96&&color.g>.94)c+=overhead*1.65;
  c=pow(c+vec3(.0013),vec3(.454545));
  c+=.014*(rand2(gl_FragCoord.xy)-.5);
  frag=vec4(c,1.);
@@ -998,9 +1161,9 @@ function prepare(){
  let vao=gl.createVertexArray();gl.bindVertexArray(vao);
  [t.attributes.POSITION,t.attributes.NORMAL].forEach((a,k)=>{let acc=upload(a,gl.ARRAY_BUFFER);gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,0,acc.byteOffset||0)});
  let a=upload(t.indices,gl.ELEMENT_ARRAY_BUFFER),c=j.materials[t.material].pbrMetallicRoughness.baseColorFactor||[1,1,1,1];
- draws.push({screen:node.name==='work'&&j.materials[t.material].name==='283d51',name:node.name,vao,a,c:c.slice(0,3)})}
+ draws.push({screen:node.name==='work'&&j.materials[t.material].name==='283d51',led:node.name==='work'&&j.materials[t.material].name==='fff9c1',name:node.name,vao,a,c:c.slice(0,3)})}
  const ids=Object.fromEntries(['eye','side','up','forward','scale','pan','inside','color','pose','lamp','dimmed','kind','footprint[0]'].map(k=>[k,U(k)]));
- const loc=Object.fromEntries(['day','amber','seconds','weatherMode','pet','landscapeMap','artMap','monitor'].map(k=>[k,U(k)]));
+ const loc=Object.fromEntries(['day','amber','seconds','weatherMode','pet','landscapeMap','artMap','monitor','overhead','taskLight','sunRay','displayGlow','reader'].map(k=>[k,U(k)]));
  const initBatch=()=>{let vao=gl.createVertexArray(),buf=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,i*12)}return {vao,buf}};
  const detail=initBatch(),life=initBatch(),textures=[gl.createTexture(),gl.createTexture(),gl.createTexture()];
  let cached='',cnt=0,version=[-1,-1];
@@ -1014,7 +1177,7 @@ function prepare(){
   })
  }
  window.renderModel=()=>{
- const W=C.clientWidth,H=C.clientHeight;if(!W||!H)return;let ratio=Math.min(2,devicePixelRatio,Math.sqrt(2800000/(W*H))),ww=Math.round(W*ratio),hh=Math.round(H*ratio);if(C.width!=ww||C.height!=hh){C.width=ww;C.height=hh}
+ const W=C.clientWidth,H=C.clientHeight;if(!W||!H)return;let ratio=Math.min(2,devicePixelRatio,Math.sqrt((reel?1580000:2800000)/(W*H))),ww=Math.round(W*ratio),hh=Math.round(H*ratio);if(C.width!=ww||C.height!=hh){C.width=ww;C.height=hh}
  gl.viewport(0,0,ww,hh);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  let a=Math.cos(yaw),b=Math.sin(yaw),h=Math.sin(elev),k=Math.cos(elev),q=mode===3;
  let sc=viewScale(W,H);
@@ -1027,9 +1190,13 @@ function prepare(){
  let pts=[];for(let key of keys.slice(0,12)){let r=box(key);pts.push(r.cx/100,(530-r.cy)/100,r.w/200-.014,r.h/200-.014)}
  gl.uniform4fv(ids['footprint[0]'],pts);
  let [cs,sn,u,v]=transform('desk');
- gl.uniform3f(ids.lamp,cs*.42+sn*1.73+u,-sn*.42+cs*1.73+v,1.14);
+ gl.uniform3f(ids.lamp,cs*.341+sn*1.73+u,-sn*.341+cs*1.73+v,1.143);
+ const [topLight,deskLight]=lighting();
+ gl.uniform3fv(loc.overhead,topLight);gl.uniform3fv(loc.taskLight,deskLight);gl.uniform3fv(loc.sunRay,solar);
+ gl.uniform4f(loc.displayGlow,cs*.35+sn*2.12+u,-sn*.35+cs*2.12+v,.965,awake?1:0);
+ gl.uniform3fv(loc.reader,cyPos);
  let skip=q?{}:{roof:1,deskWall:a>-.025,airWall:a<.025,window:b>-.025,curtain:b>-.025,glass:b>-.025,doorwall:b<.025};
- for(let t of draws){if(skip[t.name])continue;gl.uniform4fv(ids.pose,transform(t.name));gl.uniform1i(ids.kind,t.screen?6:({glass:1,roof:2,curtain:3,linen:4})[t.name]||0);
+ for(let t of draws){if(skip[t.name])continue;gl.uniform4fv(ids.pose,transform(t.name));gl.uniform1i(ids.kind,t.screen?6:t.led?7:({glass:1,roof:2,curtain:3,linen:4})[t.name]||0);
  gl.bindVertexArray(t.vao);gl.uniform3fv(ids.color,t.c);gl.drawElements(gl.TRIANGLES,t.a.count,t.a.componentType,t.a.byteOffset||0)}
  gl.uniform4f(ids.pose,1,0,0,0);gl.uniform1i(ids.kind,5);
  gl.bindVertexArray(detail.vao);
@@ -1140,12 +1307,176 @@ function startWalk(i){if(moving===i)return;stopWalk();moving=i;prevTime=performa
 all('#movePad button').forEach((b,i)=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);startWalk(i)};b.onlostpointercapture=b.onpointercancel=b.onpointerup=stopWalk;b.oncontextmenu=e=>e.preventDefault()})
 const wk=['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright']
 window.onkeydown=e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT'||document.querySelector('dialog[open]')||drag)return;
+ if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT'||document.querySelector('dialog[open]')||drag)return;
  let k=e.key.toLowerCase(),i=wk.indexOf(k);if(i===-1)return;
  if(mode===3&&ok){e.preventDefault();startWalk(i%4)}
  if(mode===2&&i>=4&&slot){e.preventDefault();nudge([1,0,2,3][i%4])}
 };
 window.onkeyup=e=>{if(wk.includes(e.key.toLowerCase()))stopWalk()};window.onblur=stopWalk;
+// All irradiances are local, in linear RGB. Null power follows the sky.
+const lampKey='window-room.lighting.v4',fixtures=[
+ {label:'顶灯',glyph:'overhead',power:null,level:78,kelvin:3900},
+ {label:'台灯',glyph:'lamp',power:null,level:88,kelvin:3000}
+];
+let canRemember=true;
+try{
+ const savedLights=JSON.parse(localStorage.getItem(lampKey));
+ for(let [i,f] of fixtures.entries()){
+  let s=savedLights?.[i];
+  if(s&&[true,false,null].includes(s.power)&&Number.isFinite(s.level)&&Number.isFinite(s.kelvin)){
+   f.power=s.power;f.level=clamp(Math.round(s.level),1,100);f.kelvin=clamp(100*Math.round(s.kelvin/100),2700,6500)
+  }
+ }
+}catch{canRemember=false}
+let solarHour=12,reel=null,lastMinute=-1,solar=[0,1,1],skyCache=new Map(),lastBackdrop=0;
+const fade=[{},{}];
+const powerFor=(i)=>fixtures[i].power??(sunLevel<(i?.68:.38));
+function lightValue(i,now){
+ let f=fade[i];
+ return f.base+(f.to-f.base)*ease((now-f.start)/400)
+}
+function lampRGB(i,v){
+ let f=fixtures[i],k=(f.kelvin-2700)/3800,s=v*f.level/100;
+ return [1-.28*k,sat(.46+.46*k),.15+1.02*k].map(x=>x*s)
+}
+let finalLampFrame=0;
+function lighting(now=performance.now()){
+ return [lampRGB(0,lightValue(0,now)),lampRGB(1,lightValue(1,now))]
+}
+function updateLamps(){
+ let now=performance.now();
+ fixtures.forEach((f,i)=>{
+  const a=fade[i],v=+powerFor(i);
+  if(a.to!==v){finalLampFrame=now+400;a.base=a.to===undefined?v:lightValue(i,now);a.start=now;a.to=v}
+  const row=$('#lum'+i);
+  row.classList.toggle('lit',!!v);
+  row.style.setProperty('--tint','rgb('+lampRGB(i,100/f.level).map(x=>Math.round(sat(x)**.4545*255)).join(',')+')');
+  let btn=row.querySelector('button');
+  btn.innerHTML=icon('power')+(v?'已开':'已关');btn.setAttribute('aria-pressed',String(!!v));
+  row.querySelector('em').textContent=f.power===null?'自动':'手动';
+  row.querySelectorAll('output').forEach((o,n)=>o.textContent=n?f.kelvin+' K':f.level+'%')
+ });
+ const both=fixtures.every(f=>f.power===null);
+ $('#solarMode').classList.toggle('on',both);
+ $('#solarMode').setAttribute('aria-pressed',String(both));
+ $('#lampHint').textContent=!canRemember?'浏览器未允许存储，本次设置仅在当前页面有效。':both?'天暗时自动亮灯。调节后，该灯会改用手动设置。':'已保存在本机。点「随昼夜开关」恢复两盏灯的自动模式。'
+}
+function saveLamps(){
+ try{localStorage.setItem(lampKey,JSON.stringify(fixtures.map(({power,level,kelvin})=>({power,level,kelvin}))));canRemember=true}catch{canRemember=false}
+ updateLamps();draw()
+}
+function toggleLamp(i,notify=false){
+ let f=fixtures[i];f.power=!powerFor(i);saveLamps();
+ if(notify)tell(f.label+(f.power?'已打开':'已关闭'))
+}
+function initLamps(){
+ let rows=$('#lampRows');
+ fixtures.forEach((f,i)=>{
+  let el=document.createElement('section');el.className='lum';el.id='lum'+i;
+  el.innerHTML='<div class="spread"><strong>'+icon(f.glyph)+f.label+'<em></em></strong><button aria-label="'+f.label+'开关"></button></div>';
+  el.querySelector('button').onclick=()=>toggleLamp(i);
+  for(let [key,title,min,max,step] of [['level','亮度',1,100,1],['kelvin','色温',2700,6500,100]]){
+   let label=document.createElement('label');
+   label.innerHTML=title+'<input type="range" class="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+f[key]+'" aria-label="'+f.label+title+'"><output></output>';
+   label.querySelector('input').oninput=e=>{f[key]=Number(e.target.value);f.power=true;saveLamps()};
+   el.append(label)
+  }
+  rows.append(el)
+ });
+ bind('#solarMode',()=>{fixtures.forEach(f=>f.power=null);saveLamps()});
+ for(let b of ['#toLamps','#lampMenu'])bind(b,()=>panel('illumination'));
+ sheet.addEventListener('close',()=>$('#lampMenu').setAttribute('aria-expanded','false'));
+ for(let b of ['#dayPlay','#toSun'])bind(b,startReel);
+ bind('#holdTime',()=>{if(!reel)return;reel.paused=!reel.paused;reel.since=performance.now();pauseIcon()});
+ bind('#stopTime',endReel);
+ $('#sunSeek').oninput=e=>{
+  if(!reel)return;
+  reel.at=Number(e.target.value)*60000/1440;reel.since=performance.now();reel.paused=true;pauseIcon();
+  syncSky(true)
+ };
+ document.addEventListener('keydown',e=>{if(reel&&e.key==='Escape'){e.preventDefault();endReel()}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(reel)reel.since=performance.now();syncSky(true)}})
+}
+function pauseIcon(){
+ $('#holdTime').innerHTML=icon(reel.paused?'play':'pause');
+ $('#holdTime').setAttribute('aria-label',reel.paused?'继续播放':'暂停时间')
+}
+function startReel(){
+ sheet.close();stopWalk();$('#message').hidden=true;
+ document.body.classList.add('timelapse');$('#dayBar').hidden=false;
+ reel={since:performance.now(),at:0,paused:false};lastMinute=-1;pauseIcon();syncSky(true);
+ reel.since=performance.now();$('#holdTime').focus({preventScroll:true})
+}
+function endReel(){
+ reel=null;skyCache.clear();document.body.classList.remove('timelapse');$('#dayBar').hidden=true;
+ syncSky(true);$('#lampMenu').focus({preventScroll:true})
+}
+function advanceReel(ms){
+ if(!reel||reel.paused)return;
+ reel.at+=Math.max(0,ms-reel.since);reel.since=Math.max(ms,reel.since);
+ if(reel.at>=60000){endReel();return}
+ syncSky(false,true)
+}
+function updateSun(t,L){
+ const morning=(t-5)/14.5,high=Math.max(0,Math.sin(PI*sat(morning)));
+ solarHour=t;
+ // Project onto the real mullion positions. The compass bearing is an artistic approximation.
+ solar=[.12+.69*Math.cos(PI*sat(morning)),.306+.78*high*high,climate===0?ease((L-.035)*1.6):0];
+ let was=fixtures.map((_,i)=>powerFor(i));
+ sunLevel=L;sunset=4*L*(1-L);night=L<.47;
+ if(fade[0].to===undefined||was.some((v,i)=>v!==powerFor(i)))updateLamps()
+}
+function reelClock(t){
+ let minutes=Math.min(1439,Math.floor(t*60));
+ if(minutes===lastMinute)return;
+ lastMinute=minutes;
+ const stamp=[Math.floor(minutes/60),minutes%60].map(x=>String(x).padStart(2,'0')).join(':');
+ $('#dayReadout').textContent=stamp;$('#sunSeek').value=minutes;$('#sunSeek').setAttribute('aria-valuetext',stamp);
+ $('#dayPhase').textContent=t<5?'夜深':t<7.5?'晨曦':t<11?'上午':t<14?'正午':t<17?'午后':t<19.5?'暮色':'入夜'
+}
+// Cache just three reduced landscapes per view while the minute is playing.
+// Their city silhouettes stay aligned. The moving disk is composited separately.
+function renderSky(canvas,L,type,t){
+ const g=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ if(!reel)landscape(canvas,L,climate,type,t);
+ else{
+  let lower=L<=.5?0:.5,amount=(L-lower)*2;
+  for(let [phase,opacity] of [[lower,1],[lower+.5,amount]]){
+   if(opacity===0)continue;
+   let key=[type,W,H,climate,phase].join(),src=skyCache.get(key);
+   if(!src){src=flat(W,H);landscape(src,phase,climate,type,t);skyCache.set(key,src)}
+   g.globalAlpha=opacity;g.drawImage(src,0,0)
+  }
+  g.globalAlpha=1
+ }
+ if(type===1&&mode!==3)return;
+ const small=W<H,S=Math.min(W,H),daytime=t>=5&&t<19.5;
+ const p=daytime?(t-5)/14.5:((t+4.5)%24)/9.5;
+ const arc=Math.sin(p*PI);
+ const u=type?.5+.145*Math.cos(p*PI):.5+(small?.33:.372)*Math.cos((p-.17*arc)*PI);
+ const v=type?.467-.209*arc:(small?.46:.5)-(small?.287:.387)*arc;
+ const x=u*W,y=v*H,r=S*(type?.031:small?.034:.029);
+ g.save();g.globalAlpha=(climate?.17:1)*ease(Math.min(p,1-p)*9);
+ let halo=g.createRadialGradient(x,y,r*.4,x,y,r*5.7);
+ halo.addColorStop(0,'#fff5cbb3');halo.addColorStop(.29,daytime?'#ffda823f':'#fff3cb32');halo.addColorStop(1,'#ffe9a600');
+ g.fillStyle=halo;g.fillRect(x-6*r,y-6*r,12*r,12*r);
+ g.fillStyle=daytime?'#fff8d0':'#fff3da';g.beginPath();g.arc(x,y,r,0,2*PI);g.fill();
+ if(!daytime){
+  g.fillStyle='#b8a99155';
+  for(let i=1;i<20;i++){g.beginPath();g.arc(x+.7*r*Math.cos(i*11.3)*Math.sin(i),y+.7*r*Math.sin(i*11.3)*Math.sin(i),(.03+.023*(i%5))*r,0,2*PI);g.fill()}
+ }
+ g.restore()
+ if(!type&&climate!==1){
+  g.save();g.globalAlpha=ease(Math.min(p,1-p)*9)*(daytime?.34:.22);
+  g.fillStyle='#ffe8b4';
+  for(let k=0;k<190;k++){
+   const f=k/190,off=Math.sin(231*k)*(.013+.059*f);
+   g.fillRect((u+off)*W,(.722+.134*f)*H,(.034-.03*f)*S*(.6+.38*Math.sin(k*37)),Math.max(.55,H*.00085))
+  }
+  g.restore()
+ }
+}
+
 // The room climate is simulated entirely in this tab.
 let hvac=false,targetT=24,roomT=21.6,roomH=48,awake=true,acStart=0,acEnd=0;
 try{let v=JSON.parse(localStorage.getItem('room-air-v1'));if(v&&Number.isInteger(v.target)&&v.target>=16&&v.target<=30){targetT=v.target;hvac=v.power===true}}catch{}
@@ -1232,6 +1563,10 @@ function windowSeat(){
  [ex,ey,yaw,elev]=innerWidth/innerHeight<.81?[2.115,2.84,-1.57,-.196]:[2.19,2.37,-1.69,-.184];freeEye();zoom=innerWidth>innerHeight?1.03:.98;dx=dy=0;draw()
 }
 function hudChanged(m){
+ if(ok&&m!==2&&lastSky.split(',').at(-1)!==String(m===3)){
+  renderSky(vista,sunLevel,1,solarHour);skyVersion++;
+  lastSky=lastSky.split(',').slice(0,-1).concat(m===3).join()
+ }
  document.body.classList.toggle('live',m!==2);document.body.classList.toggle('walking',m===3);
  if(m===1)here=0;
  if(m===3&&!here)here=1;
@@ -1243,11 +1578,12 @@ bind('#fs',async()=>{try{if(document.fullscreenElement)await document.exitFullsc
 if(!document.fullscreenEnabled)$('#fs').hidden=true;
 document.onfullscreenchange=()=>$('#fs').setAttribute('aria-label',document.fullscreenElement?'退出全屏':'全屏');
 function panel(id){if(id==="options")packOptions();
+ if(reel)endReel();$('#lampMenu').setAttribute('aria-expanded',String(id==='illumination'));
  if(id==='desktop'){awake=true;feedback();draw()}
  if(id==='player')renderSongs();
  sheet.scrollTop=0;
  stopWalk();
- for(let [k,v] of Object.entries({options:'小屋菜单',album:'墙上相册',player:'房间音乐',desktop:'小屋电脑',remote:'空调遥控',meter:'桌面温湿度计',memo:'本机便签'})){
+ for(let [k,v] of Object.entries({illumination:'灯光调节',options:'小屋菜单',album:'墙上相册',player:'房间音乐',desktop:'小屋电脑',remote:'空调遥控',meter:'桌面温湿度计',memo:'本机便签'})){
   $('#'+k).hidden=k!==id;if(k===id)$('#sheet h2').textContent=v
  }
  if(!sheet.open)sheet.showModal()
@@ -1266,9 +1602,11 @@ bind('#lights',()=>{pinOn=!pinOn;options();placePins()});
 all('#hours button').forEach((b,i)=>b.onclick=()=>{period=i;syncSky(true);options();sheet.close()});
 all('#weathers button').forEach((b,i)=>b.onclick=()=>{weather(i);sheet.close()});
 // World-space picking. Use the same camera basis for touch, mouse and projected markers.
-const actionNames=['切换天气','墙上相册','房间音乐','小猫','Cyber','打开电脑','温湿度计','空调遥控'];
-const buttons=[0,1,2,5,6,7].map(i=>{let s=actionNames[i];let b=document.createElement('button');b.className='pin';b.dataset.spot=i;b.setAttribute('aria-label',s);b.innerHTML='<span>'+s+'</span>';b.onclick=()=>act(i);$('#pins').appendChild(b);return b});
+const actionNames=['切换天气','墙上相册','房间音乐','小猫','Cyber','打开电脑','温湿度计','空调遥控','开关台灯','开关顶灯'];
+const buttons=[0,1,2,5,6,7,8,9].map(i=>{let s=actionNames[i];let b=document.createElement('button');b.className='pin';b.dataset.spot=i;b.setAttribute('aria-label',s);b.innerHTML='<span>'+s+'</span>';b.onclick=()=>act(i);$('#pins').appendChild(b);return b});
 function act(i){
+ if(reel)return;
+ if(i===8||i===9){toggleLamp(9-i,true);return}
  if(i===5)panel('desktop');
  if(i===6)panel('meter');
  if(i===7)panel('remote');
@@ -1290,21 +1628,23 @@ function objects(){
  return [[[1.63,.12,1.47],[1.56,.19,.91]],[[.085,.965,1.687],[.064,.57,.38]],[anchor('desk',.59,1.532,.92),[.121,.12,.124]],[catPos||[1.49,.87,.81],[.15,.177,.167]],[cyPos||[2.693,.605,.67],[.155,.16,.218]],
  [anchor('desk',.246,2.12,.965),[.10,.222,.152]],
  [anchor('desk',.327,2.487,.878),[.074,.114,.082]],
- [[3.673,2.994,2.402],[.14,.455,.169]]]
+ [[3.673,2.994,2.402],[.14,.455,.169]],
+ [anchor('desk',.269,1.73,1.059),[.158,.073,.157]],[[1.90,1.955,2.7],[.625,.092,.052]]]
 }
-function visible(i){return mode===3||(i===0?sin(yaw)<-.025:i===1?cos(yaw)<-.025:i===7?cos(yaw)>.025:true)}
+function visible(i){return mode===3||(i===9?false:i===0?sin(yaw)<-.025:i===1?cos(yaw)<-.025:i===7?cos(yaw)>.025:true)}
 function placePins(){
+ if(reel)return;
  const spots=objects();
  let marks=[];
  buttons.forEach((b)=>{
   let i=Number(b.dataset.spot);
   let [center,half]=spots[i], [x,y,z]=project(center);
-  if(mode===3&&[2,5,6,7].includes(i)){
+  if(mode===3&&[2,5,6,7,8].includes(i)){
    let [u,v,d]=project([center[0],center[1],center[2]+half[2]]);
    if(d>.14){x=u;y=v-16}
   }
   b.hidden=!pinOn||!visible(i)||z<.14||x<16||x>innerWidth-16||y<74||y>innerHeight-80;
-  if((i===6&&mode!==3)||marks.some(([u,v])=>Math.hypot(x-u,y-v)<36))b.hidden=true;
+  if(((i===6||i===8)&&mode!==3)||marks.some(([u,v])=>Math.hypot(x-u,y-v)<36))b.hidden=true;
   if(!b.hidden){marks.push([x,y]);b.style.left=x+'px';b.style.top=y+'px'}
  })
 }
@@ -1315,11 +1655,11 @@ function pick(x,y){
  objects().forEach(([c,r],j)=>{
   if(!visible(j))return;
   let lo=0,hi=Infinity;
-  for(let i=0;i<3;i++){let radius=((j===5||j===6)&&i<2&&box('desk').r%2)?r[1-i]:r[i];let a=(c[i]-radius-org[i])/(dir[i]||1e-10),b=(c[i]+radius-org[i])/(dir[i]||1e-10);lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b))}
+  for(let i=0;i<3;i++){let radius=((j===5||j===6||j===8)&&i<2&&box('desk').r%2)?r[1-i]:r[i];let a=(c[i]-radius-org[i])/(dir[i]||1e-10),b=(c[i]+radius-org[i])/(dir[i]||1e-10);lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b))}
   if(lo<hi&&lo<best){hit=j;best=lo}
  });
  if(hit<0){
-  for(let j of [3,4,5,6,7,2]){
+  for(let j of [3,4,5,6,7,2,8,9]){
    let [u,v,d]=project(objects()[j][0]),dist=Math.hypot(x-u,y-v);
    if(visible(j)&&d>.08&&dist<19&&dist<best){hit=j;best=dist}
   }
@@ -1331,7 +1671,7 @@ function bindCanvas(){inputCanvas();C.addEventListener('pointerdown',e=>tap=e.is
 C.addEventListener('pointercancel',()=>tap=null);
 C.addEventListener('pointermove',e=>{
  if(tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>6)tap=null;
- if(e.pointerType==='mouse'&&!e.buttons)C.style.cursor=pick(e.clientX,e.clientY)>=0?'pointer':'grab'
+ if(e.pointerType==='mouse'&&!e.buttons)C.style.cursor=!reel&&pick(e.clientX,e.clientY)>=0?'pointer':'grab'
 });
 C.addEventListener('pointerup',e=>{if(tap&&e.button===0&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<7)act(pick(e.clientX,e.clientY));tap=null});
 }bindCanvas();
@@ -1424,11 +1764,15 @@ $('#audios').onchange=e=>{if(!e.target.files.length)return;stopSound();songs.sli
 let last=0;
 function loop(ms){
  requestAnimationFrame(loop);
- if(!ok||mode===2||sheet.open||document.hidden){last=ms;return}
- let jumpTime=tick-leap,step=gl?((jumpTime<1||jumpTime>3.95&&jumpTime<5.7||climate)?34:70):125;
- if(ms-last>=step){tick+=Math.min(.21,(ms-last)/1000);last=ms;if(!pts.size&&moving===null)draw()}
+ if(!ok||mode===2||document.hidden){last=ms;return}
+ if(sheet.open){
+  if(last<=finalLampFrame&&ms-last>28){draw();last=ms}
+  return
+ }
+ let jumpTime=tick-leap,step=gl?((reel||fade.some(f=>ms-f.start<450)||jumpTime<1||jumpTime>3.95&&jumpTime<5.7||climate)?34:70):125;
+ if(ms-last>=step){if(reel)advanceReel(ms);tick+=Math.min(.21,(ms-last)/1000);last=ms;if((!pts.size||reel)&&moving===null)draw()}
 }
-let albumFiles=[],songFiles=[];
+initLamps();let albumFiles=[],songFiles=[];
 function packOptions(reset=false){
  let a=photos!==originals,m=songs.length>1;
  $('#collect').hidden=!a&&!m;$('#packImg').hidden=!a;$('#packMusic').hidden=!m;
