@@ -321,7 +321,7 @@ function view(eye,a,b,tan,aspect){
 }
 const chrome=`
 <style>
-#portal{--gap:clamp(16px,2.65vw,44px);--x:max(var(--gap),env(safe-area-inset-left));--r:max(var(--gap),env(safe-area-inset-right));--t:max(min(3.2vh,32px),env(safe-area-inset-top));--b:max(min(4vh,38px),env(safe-area-inset-bottom));font:14px system-ui,sans-serif}
+#portal{outline:none;border-radius:0;--gap:clamp(16px,2.65vw,44px);--x:max(var(--gap),env(safe-area-inset-left));--r:max(var(--gap),env(safe-area-inset-right));--t:max(min(3.2vh,32px),env(safe-area-inset-top));--b:max(min(4vh,38px),env(safe-area-inset-bottom));font:14px system-ui,sans-serif}
 #portal .ui{position:absolute;inset:0;background:linear-gradient(180deg,#000b1c5c,transparent 18%,transparent 80%,#040913a1);pointer-events:none;transition:opacity .26s}
 #portal.quiet .ui{opacity:0;visibility:hidden}
 #portal button{min-height:42px;outline-offset:3px;color:inherit;justify-content:center;background:none;pointer-events:auto;-webkit-tap-highlight-color:transparent}
